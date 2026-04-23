@@ -1,0 +1,320 @@
+<UserControl x:Class="MiniPoker.Desktop.Views.GameView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:MiniPoker.Desktop.Views">
+    <UserControl.Resources>
+        <conv:CardColorConverter x:Key="CardColor"/>
+        <conv:StatusColorConverter x:Key="StatusColor"/>
+        <conv:ActiveBorderConverter x:Key="ActiveBorder"/>
+
+        <!-- Playing Card Visual Template -->
+        <DataTemplate x:Key="CardTemplate">
+            <Border Width="58" Height="82" CornerRadius="6" Margin="3"
+                    BorderBrush="#556688" BorderThickness="1.5">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#FFFFFF" Offset="0"/>
+                        <GradientStop Color="#F0F0F0" Offset="0.5"/>
+                        <GradientStop Color="#E8E8E8" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.4"/>
+                </Border.Effect>
+                <TextBlock Text="{Binding Text}" FontSize="20" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{Binding Text, Converter={StaticResource CardColor}}"/>
+            </Border>
+        </DataTemplate>
+
+        <!-- Card Back (for bots) -->
+        <DataTemplate x:Key="CardBackTemplate">
+            <Border Width="50" Height="70" CornerRadius="5" Margin="2"
+                    BorderBrush="#445566" BorderThickness="1">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1a3a5c" Offset="0"/>
+                        <GradientStop Color="#2c5a8c" Offset="0.5"/>
+                        <GradientStop Color="#1a3a5c" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <TextBlock Text="🂠" FontSize="28" HorizontalAlignment="Center"
+                               VerticalAlignment="Center" Foreground="#4488bb"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- Player Seat Template -->
+        <DataTemplate x:Key="PlayerSeatTemplate">
+            <Border CornerRadius="10" Padding="10,8" Margin="4,3"
+                    MinWidth="160">
+                <Border.Background>
+                    <SolidColorBrush Color="#162040"/>
+                </Border.Background>
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel HorizontalAlignment="Center">
+                    <!-- Card backs for bots -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                        <Border Width="32" Height="44" CornerRadius="3" Margin="1"
+                                BorderBrush="#445566" BorderThickness="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#1a3a5c" Offset="0"/>
+                                    <GradientStop Color="#2c5a8c" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="🂠" FontSize="16" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" Foreground="#4488bb"/>
+                        </Border>
+                        <Border Width="32" Height="44" CornerRadius="3" Margin="1"
+                                BorderBrush="#445566" BorderThickness="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#1a3a5c" Offset="0"/>
+                                    <GradientStop Color="#2c5a8c" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="🂠" FontSize="16" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" Foreground="#4488bb"/>
+                        </Border>
+                    </StackPanel>
+                    <!-- Name -->
+                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Foreground="{StaticResource TextLightBrush}"/>
+                    <!-- Chips -->
+                    <TextBlock HorizontalAlignment="Center" FontSize="12">
+                        <Run Text="💰 " FontSize="10"/>
+                        <Run Text="{Binding Chips, StringFormat={}{0:N0}}" FontWeight="Bold"
+                             Foreground="{StaticResource GoldBrush}"/>
+                    </TextBlock>
+                    <!-- Status -->
+                    <Border CornerRadius="4" Padding="8,2" HorizontalAlignment="Center" Margin="0,2,0,0"
+                            Background="#0d1a30">
+                        <TextBlock Text="{Binding Status}" FontSize="10"
+                                   Foreground="{Binding Status, Converter={StaticResource StatusColor}}"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- Setup Panel -->
+        <Border Style="{StaticResource CardPanel}" Padding="40"
+                Visibility="{Binding GameSetupVisible, Converter={StaticResource BoolToVis}}"
+                VerticalAlignment="Center" HorizontalAlignment="Center" MinWidth="400">
+            <StackPanel>
+                <TextBlock Text="🃏 NEW GAME" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"
+                           Foreground="{StaticResource TextLightBrush}" Margin="0,0,0,25"/>
+                <TextBlock Text="Number of Bots" Foreground="{StaticResource TextMutedBrush}" FontSize="14" Margin="0,0,0,6"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <Button Content=" − " Style="{StaticResource ModernButton}" Padding="14,8" FontSize="18"
+                            Click="DecreaseBots"/>
+                    <TextBlock Text="{Binding BotCount}" FontSize="32" FontWeight="Bold" Margin="20,0"
+                               Foreground="{StaticResource GoldBrush}" VerticalAlignment="Center"/>
+                    <Button Content=" + " Style="{StaticResource ModernButton}" Padding="14,8" FontSize="18"
+                            Click="IncreaseBots"/>
+                </StackPanel>
+                <Button Content="🎮  START GAME" Style="{StaticResource GreenButton}"
+                        Command="{Binding StartGameCommand}" FontSize="18" Padding="30,14"
+                        HorizontalAlignment="Stretch" Margin="0,10"/>
+                <Button Content="← Back to Menu" Style="{StaticResource RedButton}"
+                        Command="{Binding ExitCommand}" FontSize="14" Padding="20,10"
+                        HorizontalAlignment="Stretch" Margin="0,6"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Game Board -->
+        <Grid Visibility="{Binding IsGameActive, Converter={StaticResource BoolToVis}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- POKER TABLE -->
+            <Border Grid.Row="0" Grid.Column="0" CornerRadius="140" Margin="20,12"
+                    BorderBrush="#2a6040" BorderThickness="8">
+                <Border.Background>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#1a6b3a" Offset="0"/>
+                        <GradientStop Color="#0f5028" Offset="0.7"/>
+                        <GradientStop Color="#0a3d1e" Offset="1"/>
+                    </RadialGradientBrush>
+                </Border.Background>
+                <Border CornerRadius="132" Margin="6"
+                        BorderBrush="#3a8855" BorderThickness="2">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Bots positioned in arc (via code-behind) -->
+                        <Canvas x:Name="BotCanvas" Grid.Row="0" MinHeight="130"/>
+
+                        <!-- Center: Pot + Community Cards -->
+                        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <!-- Decorative text on table -->
+                            <TextBlock Text="♠ TEXAS HOLD'EM ♠" FontSize="11" FontWeight="Bold"
+                                       Foreground="#1a5530" HorizontalAlignment="Center" Margin="0,0,0,8" Opacity="0.6"/>
+                            <!-- Pot -->
+                            <Border CornerRadius="20" Background="#00000040" Padding="16,6"
+                                    HorizontalAlignment="Center" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="POT: " FontSize="16" Foreground="#88cc88" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding PotText}" FontSize="20" FontWeight="Bold"
+                                               Foreground="{StaticResource GoldBrush}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Community Cards -->
+                            <ItemsControl ItemsSource="{Binding CommunityCardsList}"
+                                          HorizontalAlignment="Center">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <StaticResource ResourceKey="CardTemplate"/>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Status text -->
+                            <TextBlock Text="{Binding StatusText}" FontSize="14" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" Margin="0,10,0,0"
+                                       Foreground="White"/>
+                        </StackPanel>
+
+                        <!-- Human player at bottom of table -->
+                        <Border Grid.Row="2" CornerRadius="10" Padding="10,6" Margin="0,0,0,10"
+                                HorizontalAlignment="Center" MinWidth="160"
+                                BorderThickness="2"
+                                BorderBrush="{Binding HumanPlayerInfo.IsActive, Converter={StaticResource ActiveBorder}}">
+                            <Border.Background>
+                                <SolidColorBrush Color="#14203a"/>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.5"/>
+                            </Border.Effect>
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding HumanPlayerInfo.Name}" FontSize="13" FontWeight="Bold"
+                                           HorizontalAlignment="Center" Foreground="{StaticResource GreenBrush}"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="💰" FontSize="10"/>
+                                    <TextBlock Text="{Binding PlayerChipsText}" FontSize="13"
+                                               FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="3,0,0,0"/>
+                                </StackPanel>
+                                <Border CornerRadius="3" Padding="6,1" HorizontalAlignment="Center"
+                                        Background="#0a1525" Margin="0,2,0,0">
+                                    <TextBlock Text="{Binding HumanPlayerInfo.Status}" FontSize="9"
+                                               Foreground="{Binding HumanPlayerInfo.Status, Converter={StaticResource StatusColor}}"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Border>
+
+            <!-- Game Log (right side) -->
+            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardPanel}" Margin="4,12,12,4">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="📋 GAME LOG" FontSize="13" FontWeight="Bold"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
+                    <ListBox Grid.Row="1" ItemsSource="{Binding GameLog}"
+                             Background="Transparent" BorderThickness="0"
+                             Foreground="{StaticResource TextMutedBrush}" FontSize="11"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             x:Name="LogListBox">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,1"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- YOUR HAND (bottom) -->
+            <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" CornerRadius="12" Margin="12,4"
+                    Padding="16,10" Background="#141430">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="YOUR HAND" FontSize="13"
+                               Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"
+                               FontWeight="Bold" Margin="0,0,12,0"/>
+
+                    <!-- Visual Player Cards -->
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding PlayerCardsList}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <StaticResource ResourceKey="CardTemplate"/>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="💰 " FontSize="18" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding PlayerChipsText}" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource GoldBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Action Buttons -->
+            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" CornerRadius="12" Margin="12,4,12,8"
+                    Padding="10" Background="{StaticResource SecondaryDarkBrush}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <!-- Timer -->
+                    <Border CornerRadius="20" Background="#330000" Padding="12,8" Margin="3"
+                            Visibility="{Binding IsWaitingForAction, Converter={StaticResource BoolToVis}}">
+                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#ff6666" VerticalAlignment="Center">
+                            <Run Text="⏱ "/><Run Text="{Binding TimerSeconds}"/><Run Text="s"/>
+                        </TextBlock>
+                    </Border>
+
+                    <Button Content="🃏 Deal" Style="{StaticResource GreenButton}"
+                            Command="{Binding PlayRoundCommand}" FontSize="14" Padding="18,10" Margin="3"/>
+                    <Button Content="❌ Fold" Style="{StaticResource RedButton}"
+                            Command="{Binding FoldCommand}" FontSize="14" Padding="18,10" Margin="3"/>
+                    <Button Content="✅ Check/Call" Style="{StaticResource ModernButton}"
+                            Command="{Binding CheckCallCommand}" FontSize="14" Padding="18,10" Margin="3"/>
+                    <Button Content="⬆ Raise" Style="{StaticResource GoldButton}"
+                            Command="{Binding RaiseCommand}" FontSize="14" Padding="18,10" Margin="3"/>
+                    <TextBox Style="{StaticResource ModernTextBox}" Width="70"
+                             Text="{Binding RaiseAmount, UpdateSourceTrigger=PropertyChanged}"
+                             FontSize="14" Padding="4,6" Margin="3"/>
+                    <Button Content="💥 ALL-IN" Style="{StaticResource RedButton}"
+                            Command="{Binding AllInCommand}" FontSize="14" Padding="18,10" Margin="3"/>
+                    <Button Content="🚪" Style="{StaticResource ModernButton}"
+                            Command="{Binding ExitCommand}" FontSize="14" Padding="10,10" Margin="3"
+                            ToolTip="Exit Game"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MiniPoker.Core/MiniPoker.Core.csproj" />
+  <Project Path="MiniPoker.Desktop/MiniPoker.Desktop.csproj" />
+  <Project Path="MiniPoker.Tests/MiniPoker.Tests.csproj" />
+</Solution>

@@ -1,0 +1,48 @@
+﻿<Window x:Class="MiniPoker.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:MiniPoker.Desktop.ViewModels"
+        Title="♠ Mini Poker - Texas Hold'em"
+        Height="750" Width="1100"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PrimaryDarkBrush}">
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Bar -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryDarkBrush}" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="♠ ♥ MINI POKER ♦ ♣"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="{StaticResource HighlightBrush}"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal"
+                            Visibility="{Binding IsLoggedIn, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="👤 " FontSize="16" VerticalAlignment="Center" Foreground="{StaticResource TextLightBrush}"/>
+                    <TextBlock Text="{Binding PlayerName}" FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextLightBrush}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    <TextBlock Text="💰 " FontSize="16" VerticalAlignment="Center" Foreground="{StaticResource GoldBrush}"/>
+                    <TextBlock Text="{Binding PlayerChips, StringFormat={}{0:N0}}" FontSize="16" FontWeight="Bold"
+                               Foreground="{StaticResource GoldBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Content Area -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentView}" Margin="0"/>
+    </Grid>
+</Window>
