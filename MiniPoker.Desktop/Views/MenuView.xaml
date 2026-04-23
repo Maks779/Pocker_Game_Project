@@ -1,0 +1,60 @@
+<UserControl x:Class="MiniPoker.Desktop.Views.MenuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <!-- Decorative background -->
+        <Canvas IsHitTestVisible="False" Opacity="0.04">
+            <TextBlock Text="♠" FontSize="140" Foreground="White" Canvas.Left="20" Canvas.Top="30"/>
+            <TextBlock Text="♥" FontSize="100" Foreground="White" Canvas.Left="750" Canvas.Top="40"/>
+            <TextBlock Text="♦" FontSize="120" Foreground="White" Canvas.Left="100" Canvas.Top="420"/>
+            <TextBlock Text="♣" FontSize="130" Foreground="White" Canvas.Left="650" Canvas.Top="380"/>
+            <TextBlock Text="A" FontSize="200" FontWeight="Bold" Foreground="White" Canvas.Left="820" Canvas.Top="180"/>
+            <TextBlock Text="K" FontSize="160" FontWeight="Bold" Foreground="White" Canvas.Left="-10" Canvas.Top="200"/>
+        </Canvas>
+
+        <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border Style="{StaticResource CardPanel}" MinWidth="440" Padding="40">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.5"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="MAIN MENU" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"
+                               Foreground="{StaticResource TextLightBrush}" Margin="0,0,0,8"/>
+
+                    <!-- Decorative line -->
+                    <Border Height="2" Margin="40,0,40,25">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="Transparent" Offset="0"/>
+                                <GradientStop Color="#f0c040" Offset="0.5"/>
+                                <GradientStop Color="Transparent" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <Button Content="🃏  Play Poker" Style="{StaticResource GreenButton}"
+                            Command="{Binding PlayCommand}" FontSize="18" Padding="30,14"
+                            HorizontalAlignment="Stretch" Margin="0,4"/>
+                    <Button Content="📊  My Statistics" Style="{StaticResource ModernButton}"
+                            Command="{Binding StatsCommand}" FontSize="16" Padding="30,12"
+                            HorizontalAlignment="Stretch" Margin="0,4"/>
+                    <Button Content="🏆  Leaderboard" Style="{StaticResource ModernButton}"
+                            Command="{Binding LeaderboardCommand}" FontSize="16" Padding="30,12"
+                            HorizontalAlignment="Stretch" Margin="0,4"/>
+                    <Button Content="📜  Game History" Style="{StaticResource ModernButton}"
+                            Command="{Binding HistoryCommand}" FontSize="16" Padding="30,12"
+                            HorizontalAlignment="Stretch" Margin="0,4"/>
+                    <Button Content="⚙️  Settings" Style="{StaticResource ModernButton}"
+                            Command="{Binding SettingsCommand}" FontSize="16" Padding="30,12"
+                            HorizontalAlignment="Stretch" Margin="0,4"/>
+
+                    <Border Height="1" Background="{StaticResource AccentDarkBrush}" Margin="0,15"/>
+
+                    <Button Content="🚪  Logout" Style="{StaticResource RedButton}"
+                            Command="{Binding LogoutCommand}" FontSize="14" Padding="30,10"
+                            HorizontalAlignment="Stretch" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
