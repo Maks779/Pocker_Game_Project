@@ -1,6 +1,6 @@
-# ♠ Mini Poker - Texas Hold'em Console Game
+# ♠ Mini Poker - Texas Hold'em Desktop Game
 
-A console-based Texas Hold'em poker game built with .NET/C# featuring bot opponents, virtual currency, and statistics tracking.
+A WPF desktop Texas Hold'em poker game built with .NET/C# featuring bot opponents, virtual currency, statistics tracking, and a modern dark-themed UI.
 
 ## 📋 Project Overview
 
@@ -16,8 +16,9 @@ MiniPoker.slnx
 │   ├── Models/              # Data models (Card, Deck, Player, GameRecord, etc.)
 │   ├── Poker/               # Game engine, hand evaluator, bot AI strategy
 │   └── Data/                # EF Core DbContext, repositories, statistics service
-├── MiniPoker.App/           # Console application - user interface
-│   └── Program.cs           # Main entry point with console UI
+├── MiniPoker.Desktop/       # WPF Desktop application - modern UI
+│   ├── ViewModels/          # MVVM ViewModels (Game, Login, Stats, etc.)
+│   └── Views/               # XAML Views with dark poker-themed design
 └── MiniPoker.Tests/         # Unit tests (xUnit)
     ├── HandEvaluatorTests.cs
     ├── DeckTests.cs
@@ -27,6 +28,7 @@ MiniPoker.slnx
 
 ### Technology Stack
 - **.NET 10 / C#** - Core platform
+- **WPF** - Desktop UI framework with MVVM pattern
 - **Entity Framework Core** with **SQLite** - Persistent data storage
 - **xUnit** - Unit testing framework
 - **EF Core InMemory** - For test database isolation
@@ -34,8 +36,13 @@ MiniPoker.slnx
 ## ✨ Features
 
 - **Texas Hold'em Poker** - Full game flow: Pre-flop → Flop → Turn → River → Showdown
-- **Bot Opponents** - 1-5 AI bots with configurable difficulty (Easy/Medium/Hard)
+- **Modern Dark UI** - Poker-themed desktop interface with green table, visual cards, and player seats
+- **Bot Opponents** - 1-5 AI bots with configurable difficulty (Easy/Medium/Hard) and thinking delays
 - **Hand Evaluation** - Correct recognition of all poker hands (Royal Flush to High Card)
+- **Visual Cards** - Realistic card rendering with red/black suits and white card backgrounds
+- **Player Seats** - Bots arranged in arc around the table, human player at the bottom
+- **Turn Timer** - 10-second countdown with auto-fold on timeout
+- **Active Player Highlight** - Gold border indicates whose turn it is
 - **Virtual Currency** - Chip-based economy with starting balance and bonus system
 - **Statistics Tracking** - Win rate, net profit, best hand, biggest pot, game history
 - **Leaderboard** - Ranking system across all player profiles
@@ -51,8 +58,8 @@ MiniPoker.slnx
 # Build the solution
 dotnet build MiniPoker.slnx
 
-# Run the game
-dotnet run --project MiniPoker.App
+# Run the desktop game
+dotnet run --project MiniPoker.Desktop
 
 # Run tests
 dotnet test MiniPoker.Tests
@@ -62,14 +69,15 @@ dotnet test MiniPoker.Tests
 
 1. **Start the game** and enter your player name
 2. **Choose "Play Poker"** from the main menu
-3. **Select number of bots** (1-5)
-4. During your turn, choose an action:
-   - `[F]old` - Give up the current hand
-   - `[C]all/Check` - Match the current bet or pass
-   - `[R]aise` - Increase the bet
-   - `[A]ll-in` - Bet all your chips
-5. After each round, choose to continue or return to menu
-6. **View statistics**, **leaderboard**, and **game history** from the main menu
+3. **Select number of bots** (1-5) and start the game
+4. Click **"Deal"** to start a round
+5. During your turn (10 second timer), choose an action:
+   - **Fold** - Give up the current hand
+   - **Check/Call** - Match the current bet or pass
+   - **Raise** - Increase the bet
+   - **All-in** - Bet all your chips
+6. After each round, click "Deal" again or exit to menu
+7. **View statistics**, **leaderboard**, and **game history** from the main menu
 
 ## 🧪 Testing
 
@@ -88,6 +96,8 @@ The project includes **50 unit tests** covering:
 - Events and delegates
 - Generics and collection expressions
 - Entity Framework Core with code-first approach
+- WPF with MVVM architecture
+- Data binding and value converters
 - Dependency injection via constructor
 - Tuple return types
 
