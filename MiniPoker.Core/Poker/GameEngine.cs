@@ -41,7 +41,6 @@ public class GameEngine
     public int BigBlind { get; set; } = 20;
     public int DealerIndex { get; private set; }
     public GamePhase CurrentPhase { get; private set; }
-    public BotDifficulty Difficulty { get; set; } = BotDifficulty.Medium;
 
     /// <summary>
     /// Event fired when notable game events occur (for UI).
@@ -240,7 +239,7 @@ public class GameEngine
             {
                 // Add delay for bots to simulate thinking (1-3 seconds)
                 Thread.Sleep(_random.Next(1000, 3000));
-                (action, raiseAmount) = _botStrategy.Decide(player, CommunityCards, CurrentBet, Pot, Difficulty);
+                (action, raiseAmount) = _botStrategy.Decide(player, CommunityCards, CurrentBet, Pot);
             }
             else
             {

@@ -45,22 +45,6 @@ public class PlayerRepository
     }
 
     /// <summary>
-    /// Gets a player by their name.
-    /// </summary>
-    public async Task<PlayerEntity?> GetPlayerByNameAsync(string name)
-    {
-        return await _context.Players.FirstOrDefaultAsync(p => p.Name == name);
-    }
-
-    /// <summary>
-    /// Gets all players ordered by chips.
-    /// </summary>
-    public async Task<List<PlayerEntity>> GetAllPlayersAsync()
-    {
-        return await _context.Players.OrderByDescending(p => p.Chips).ToListAsync();
-    }
-
-    /// <summary>
     /// Updates a player's chips after a game.
     /// </summary>
     public async Task UpdatePlayerAfterGameAsync(int playerId, bool won, int chipsChange, int handRank)
@@ -86,7 +70,6 @@ public class PlayerRepository
             player.BestHandRank = handRank;
 
         player.LastPlayedAt = DateTime.UtcNow;
-
         await _context.SaveChangesAsync();
     }
 
@@ -103,14 +86,13 @@ public class PlayerRepository
     }
 
     /// <summary>
-    /// Gives a daily bonus to a player if their chips are below a threshold.
+    /// Gives a bonus to a player if their chips are below threshold.
     /// </summary>
     public async Task<int> ClaimDailyBonusAsync(int playerId)
     {
         var player = await _context.Players.FindAsync(playerId);
         if (player is null) return 0;
-
-        if (player.Chips >= 100) return 0; // Only give bonus when low on chips
+        if (player.Chips >= 100) return 0;
 
         int bonus = 500;
         player.Chips += bonus;
@@ -119,7 +101,7 @@ public class PlayerRepository
     }
 
     /// <summary>
-    /// Gets the top players by win rate (minimum 5 games played).
+    /// Gets the top players ordered by chips.
     /// </summary>
     public async Task<List<PlayerEntity>> GetLeaderboardAsync(int count = 10)
     {

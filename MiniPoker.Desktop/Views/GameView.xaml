@@ -289,14 +289,6 @@
             <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" CornerRadius="12" Margin="12,4,12,8"
                     Padding="10" Background="{StaticResource SecondaryDarkBrush}">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <!-- Timer -->
-                    <Border CornerRadius="20" Background="#330000" Padding="12,8" Margin="3"
-                            Visibility="{Binding IsWaitingForAction, Converter={StaticResource BoolToVis}}">
-                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#ff6666" VerticalAlignment="Center">
-                            <Run Text="⏱ "/><Run Text="{Binding TimerSeconds}"/><Run Text="s"/>
-                        </TextBlock>
-                    </Border>
-
                     <Button Content="🃏 Deal" Style="{StaticResource GreenButton}"
                             Command="{Binding PlayRoundCommand}" FontSize="14" Padding="18,10" Margin="3"/>
                     <Button Content="❌ Fold" Style="{StaticResource RedButton}"

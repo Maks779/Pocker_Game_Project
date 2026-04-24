@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using MiniPoker.Core.Data;
 using MiniPoker.Core.Models;
 
 namespace MiniPoker.Desktop.ViewModels;
@@ -8,12 +7,10 @@ namespace MiniPoker.Desktop.ViewModels;
 public class LeaderboardViewModel : BaseViewModel
 {
     public ObservableCollection<LeaderboardEntry> Entries { get; } = [];
-    public GlobalStats GlobalStats { get; }
     public ICommand BackCommand { get; }
 
-    public LeaderboardViewModel(List<PlayerEntity> leaders, GlobalStats globalStats, MainViewModel main)
+    public LeaderboardViewModel(List<PlayerEntity> leaders, MainViewModel main)
     {
-        GlobalStats = globalStats;
         BackCommand = new RelayCommand(() => main.ShowMenu());
 
         int rank = 1;

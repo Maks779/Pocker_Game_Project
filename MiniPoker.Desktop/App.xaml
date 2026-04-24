@@ -185,10 +185,6 @@
         <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
             <views:HistoryView/>
         </DataTemplate>
-        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
-            <views:SettingsView/>
-        </DataTemplate>
-
         <!-- BoolToVisibility -->
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
     </Application.Resources>

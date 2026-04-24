@@ -116,18 +116,6 @@ public class PlayerRepositoryTests : IDisposable
     }
 
     [Fact]
-    public async Task GetAllPlayers_ReturnsAll()
-    {
-        await _repository.GetOrCreatePlayerAsync("Player1");
-        await _repository.GetOrCreatePlayerAsync("Player2");
-        await _repository.GetOrCreatePlayerAsync("Player3");
-
-        var all = await _repository.GetAllPlayersAsync();
-
-        Assert.Equal(3, all.Count);
-    }
-
-    [Fact]
     public async Task UpdateChips_SetsCorrectAmount()
     {
         var player = await _repository.GetOrCreatePlayerAsync("ChipTest");

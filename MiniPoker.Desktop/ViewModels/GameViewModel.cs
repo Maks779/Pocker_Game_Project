@@ -30,8 +30,6 @@ public class GameViewModel : BaseViewModel
     private int _callAmount;
     private bool _gameSetupVisible = true;
     private string _activePlayerName = "";
-    private int _timerSeconds = 10;
-    private System.Timers.Timer? _turnTimer;
 
     public ObservableCollection<string> GameLog { get; } = [];
     public ObservableCollection<PlayerDisplayInfo> PlayerInfos { get; } = [];
@@ -55,10 +53,7 @@ public class GameViewModel : BaseViewModel
     public int CallAmount { get => _callAmount; set => SetProperty(ref _callAmount, value); }
     public bool GameSetupVisible { get => _gameSetupVisible; set => SetProperty(ref _gameSetupVisible, value); }
     public string ActivePlayerName { get => _activePlayerName; set => SetProperty(ref _activePlayerName, value); }
-    public int TimerSeconds { get => _timerSeconds; set => SetProperty(ref _timerSeconds, value); }
     public bool CanStartRound => IsGameActive && !IsRoundInProgress;
-
-    public BotDifficulty Difficulty { get; set; } = BotDifficulty.Medium;
 
     public ICommand StartGameCommand { get; }
     public ICommand PlayRoundCommand { get; }
@@ -90,7 +85,6 @@ public class GameViewModel : BaseViewModel
     {
         GameSetupVisible = false;
         _engine = new GameEngine();
-        _engine.Difficulty = Difficulty;
 
         _engine.OnGameEvent += (_, e) =>
         {
@@ -215,35 +209,9 @@ public class GameViewModel : BaseViewModel
             UpdatePlayerInfos();
         });
 
-        // Start 10-second timer
-        TimerSeconds = 10;
-        _turnTimer = new System.Timers.Timer(1000);
-        _turnTimer.Elapsed += (_, _) =>
-        {
-            Application.Current.Dispatcher.Invoke(() =>
-            {
-                TimerSeconds--;
-                if (TimerSeconds <= 0)
-                {
-                    _turnTimer?.Stop();
-                    // Auto-fold on timeout
-                    int ca = currentBet - player.CurrentBet;
-                    if (ca > 0)
-                        _humanActionTcs?.TrySetResult((PlayerAction.Fold, 0));
-                    else
-                        _humanActionTcs?.TrySetResult((PlayerAction.Check, 0));
-                }
-            });
-        };
-        _turnTimer.Start();
-
         // Wait for human input
         _humanActionTcs = new TaskCompletionSource<(PlayerAction, int)>();
         var result = _humanActionTcs.Task.GetAwaiter().GetResult();
-
-        _turnTimer?.Stop();
-        _turnTimer?.Dispose();
-        _turnTimer = null;
 
         Application.Current.Dispatcher.Invoke(() =>
         {

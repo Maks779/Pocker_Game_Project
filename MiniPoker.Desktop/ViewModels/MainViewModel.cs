@@ -35,7 +35,6 @@ public class MainViewModel : BaseViewModel
     public ICommand NavigateToStatsCommand { get; }
     public ICommand NavigateToLeaderboardCommand { get; }
     public ICommand NavigateToHistoryCommand { get; }
-    public ICommand NavigateToSettingsCommand { get; }
     public ICommand ClaimBonusCommand { get; }
     public ICommand LogoutCommand { get; }
 
@@ -49,7 +48,6 @@ public class MainViewModel : BaseViewModel
         NavigateToStatsCommand = new RelayCommand(() => ShowStats(), () => IsLoggedIn);
         NavigateToLeaderboardCommand = new RelayCommand(() => ShowLeaderboard(), () => IsLoggedIn);
         NavigateToHistoryCommand = new RelayCommand(() => ShowHistory(), () => IsLoggedIn);
-        NavigateToSettingsCommand = new RelayCommand(() => ShowSettings(), () => IsLoggedIn);
         ClaimBonusCommand = new RelayCommand(async () => await ClaimBonusAsync(), () => IsLoggedIn);
         LogoutCommand = new RelayCommand(() => ShowLogin());
 
@@ -108,8 +106,7 @@ public class MainViewModel : BaseViewModel
     public async void ShowLeaderboard()
     {
         var leaders = await _playerRepo.GetLeaderboardAsync(10);
-        var global = await _statsService.GetGlobalStatsAsync();
-        CurrentView = new LeaderboardViewModel(leaders, global, this);
+        CurrentView = new LeaderboardViewModel(leaders, this);
     }
 
     public async void ShowHistory()
@@ -117,11 +114,6 @@ public class MainViewModel : BaseViewModel
         if (_currentPlayer == null) return;
         var games = await _statsService.GetRecentGamesAsync(_currentPlayer.Id, 20);
         CurrentView = new HistoryViewModel(games, _currentPlayer.Name, this);
-    }
-
-    public void ShowSettings()
-    {
-        CurrentView = new SettingsViewModel(this);
     }
 
     private async Task ClaimBonusAsync()

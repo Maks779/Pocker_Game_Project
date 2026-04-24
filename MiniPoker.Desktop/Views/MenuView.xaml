@@ -44,9 +44,6 @@
                     <Button Content="📜  Game History" Style="{StaticResource ModernButton}"
                             Command="{Binding HistoryCommand}" FontSize="16" Padding="30,12"
                             HorizontalAlignment="Stretch" Margin="0,4"/>
-                    <Button Content="⚙️  Settings" Style="{StaticResource ModernButton}"
-                            Command="{Binding SettingsCommand}" FontSize="16" Padding="30,12"
-                            HorizontalAlignment="Stretch" Margin="0,4"/>
 
                     <Border Height="1" Background="{StaticResource AccentDarkBrush}" Margin="0,15"/>
 

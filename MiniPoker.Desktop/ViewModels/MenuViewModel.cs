@@ -10,7 +10,6 @@ public class MenuViewModel : BaseViewModel
     public ICommand StatsCommand { get; }
     public ICommand LeaderboardCommand { get; }
     public ICommand HistoryCommand { get; }
-    public ICommand SettingsCommand { get; }
     public ICommand LogoutCommand { get; }
 
     public MenuViewModel(MainViewModel main)
@@ -20,7 +19,6 @@ public class MenuViewModel : BaseViewModel
         StatsCommand = new RelayCommand(() => Main.ShowStats());
         LeaderboardCommand = new RelayCommand(() => Main.ShowLeaderboard());
         HistoryCommand = new RelayCommand(() => Main.ShowHistory());
-        SettingsCommand = new RelayCommand(() => Main.ShowSettings());
         LogoutCommand = new RelayCommand(() => Main.ShowLogin());
     }
 }

@@ -45,15 +45,6 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <!-- Global Stats -->
-                <Border CornerRadius="6" Background="#0f1a30" Padding="12" Margin="0,15,0,0">
-                    <TextBlock Foreground="{StaticResource TextMutedBrush}" FontSize="12" TextAlignment="Center">
-                        <Run Text="Total Games: "/><Run Text="{Binding GlobalStats.TotalGamesPlayed}" FontWeight="Bold"/>
-                        <Run Text="  |  Players: "/><Run Text="{Binding GlobalStats.TotalPlayers}" FontWeight="Bold"/>
-                        <Run Text="  |  Biggest Pot: "/><Run Text="{Binding GlobalStats.BiggestPotEver}" FontWeight="Bold"/>
-                    </TextBlock>
-                </Border>
-
                 <Button Content="← Back" Style="{StaticResource ModernButton}" Margin="0,15,0,0"
                         Command="{Binding BackCommand}" HorizontalAlignment="Stretch"/>
             </StackPanel>
